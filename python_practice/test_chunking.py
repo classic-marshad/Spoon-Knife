@@ -24,6 +24,10 @@ class TestTextChunking(unittest.TestCase):
         with self.assertRaises(ValueError):
             split_text("Hello", -2)
 
+    def test_text_shorter_than_chunk_size(self):
+        result = split_text("Hello", 10)
+        self.assertEqual(result, ["Hello"])
+
 
 if __name__ == "__main__":
     unittest.main()
